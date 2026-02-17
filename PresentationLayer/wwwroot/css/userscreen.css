@@ -1,0 +1,268 @@
+body {
+   background-color: black;
+}
+
+#main {
+   padding: 1rem;
+}
+.container,
+.container-fluid,
+.container-lg,
+.container-md,
+.container-sm,
+.container-xl,
+.container-xxl {
+   --bs-gutter-x: 0 !important;
+}
+
+.user-container {
+   display: flex;
+   flex-direction: row;
+   align-items: center;
+   justify-content: center;
+   width: 40%;
+   margin: 0 auto;
+   background-color: black;
+   border-radius: 10px;
+   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+   padding: 1rem;
+   margin-bottom: 1rem;
+   border: #b5179e 1px inset;
+}
+.user-info {
+   text-align: center;
+   color: white;
+}
+.profile-picture {
+   width: 150px;
+   height: 150px;
+   border-radius: 50%;
+   border: 3px solid white;
+   margin-bottom: 1rem;
+   object-fit: cover;
+}
+
+.profile-picture:hover {
+   cursor: pointer;
+   transform: scale(1.05);
+   transition: transform 0.2s;
+}
+
+.playlists-section {
+   background-color: black;
+   border-radius: 10px;
+   padding: 1rem;
+   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+   margin: 1rem auto;
+   width: 100%;
+   border: #b5179e 1px inset;
+}
+
+.playlists-container {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 1rem;
+   justify-content: flex-start;
+   background-color: black;
+}
+
+.playlist-card {
+   /* width: calc(25% - 1rem); */
+   border-radius: 10px;
+   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+   overflow: hidden;
+   text-align: center;
+   transition: transform 0.2s, box-shadow 0.2s;
+   cursor: pointer;
+   background-color: black;
+   border: white 1px inset;
+}
+
+.playlist-card:hover {
+   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.playlist-image {
+   width: 100%;
+   height: 170px;
+   object-fit: cover;
+}
+
+.white-text {
+   color: white;
+}
+
+.playlist-name {
+   font-size: 1rem;
+   color: white;
+   margin: 0.5rem 0;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+   overflow: hidden;
+}
+
+@media (max-width: 992px) {
+   .playlist-card {
+      width: calc(33.33% - 1rem);
+   }
+}
+
+@media (max-width: 768px) {
+   .playlist-card {
+      width: calc(50% - 1rem);
+   }
+}
+
+@media (max-width: 576px) {
+   .playlist-card {
+      width: 100%;
+   }
+}
+
+/* Modal Styling */
+.modal-content {
+   background-color: #ffffff;
+   border-radius: 10px;
+   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+   padding: 1.5rem;
+   margin: 0 auto;
+}
+
+.modal-header {
+   border-bottom: 2px solid black;
+   margin-bottom: 1rem;
+   text-align: center;
+}
+
+.modal-title {
+   font-size: 1.5rem;
+   font-weight: bold;
+   color: #333;
+}
+
+.modal-body {
+   display: flex;
+   flex-direction: column;
+   gap: 1rem;
+}
+
+.modal-footer {
+   display: flex;
+   justify-content: flex-end;
+   gap: 1rem;
+}
+
+.avatar-selection,
+.playlist-selection {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0.2rem;
+   justify-content: center;
+}
+.error-message-half {
+   width: 40%;
+   margin: 20px auto;
+   text-align: center;
+   border-radius: 50px;
+}
+.avatar-option,
+.playlist-option {
+   width: calc(25% - 0.2rem);
+   border-radius: 10px;
+   overflow: hidden;
+   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+   transition: transform 0.2s, box-shadow 0.2s;
+   cursor: pointer;
+   background-color: #f9f9f9;
+}
+
+.avatar-option img,
+.playlist-option img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+}
+.buton-newplaylist {
+   background-color: #b5179e;
+   border: #b5179e 1px inset;
+   color: white;
+   padding: 0.5rem 1rem;
+   border-radius: 50px;
+}
+
+/* .avatars {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 1rem;
+   justify-content: center;
+} */
+
+.avatar-option:hover,
+.playlist-option:hover {
+   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+   cursor: pointer;
+}
+
+@media (max-width: 768px) {
+   .avatar-option,
+   .playlist-option {
+      width: calc(33.33% - 1rem);
+   }
+}
+
+@media (max-width: 576px) {
+   .avatar-option,
+   .playlist-option {
+      width: calc(50% - 0.2rem);
+   }
+   .avatars {
+      flex-direction: column;
+      align-items: center;
+   }
+   .user-container {
+      width: 70%;
+   }
+}
+
+body {
+   background-color: black;
+}
+
+svg {
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100vh;
+   z-index: -1;
+   pointer-events: none;
+}
+
+@keyframes rotate {
+   0% {
+      transform: rotate(0deg);
+   }
+   100% {
+      transform: rotate(360deg);
+   }
+}
+
+.out-top {
+   animation: rotate 40s linear infinite;
+   transform-origin: 13px 25px;
+}
+
+.in-top {
+   animation: rotate 30s linear infinite;
+   transform-origin: 13px 25px;
+}
+
+.out-bottom {
+   animation: rotate 50s linear infinite;
+   transform-origin: 84px 93px;
+}
+
+.in-bottom {
+   animation: rotate 35s linear infinite;
+   transform-origin: 84px 93px;
+}

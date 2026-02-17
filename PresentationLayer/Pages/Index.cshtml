@@ -1,0 +1,130 @@
+@page
+@model PresentationLayer.Pages.IndexModel
+@{
+    ViewData["Title"] = "Find a Song";
+}
+
+
+<link rel="stylesheet" href="~/css/index.css" asp-append-version="true" />
+<script src="~/js/index.js" asp-append-version="true"></script>
+
+
+<section class="main-form">
+   
+    <svg preserveAspectRatio="xMidYMid slice" viewBox="10 10 80 80">
+    <defs>
+        <clipPath id="clip">
+            <circle cx="50" cy="50" r="40"/>
+        </clipPath>    
+    </defs>
+    <path fill="#B5179E" class="out-top" d="M37-5C25.1-14.7,5.7-19.1-9.2-10-28.5,1.8-32.7,31.1-19.8,49c15.5,21.5,52.6,22,67.2,2.3C59.4,35,53.7,8.5,37-5Z"/>
+    <path fill="#F72585" class="in-top" d="M20.6,4.1C11.6,1.5-1.9,2.5-8,11.2-16.3,23.1-8.2,45.6,7.4,50S42.1,38.9,41,24.5C40.2,14.1,29.4,6.6,20.6,4.1Z"/>
+    <path fill="#7209B7" class="out-bottom" d="M105.9,48.6c-12.4-8.2-29.3-4.8-39.4.8-23.4,12.8-37.7,51.9-19.1,74.1s63.9,15.3,76-5.6c7.6-13.3,1.8-31.1-2.3-43.8C117.6,63.3,114.7,54.3,105.9,48.6Z"/>
+    <path fill="#F72585" class="in-bottom" d="M102,67.1c-9.6-6.1-22-3.1-29.5,2-15.4,10.7-19.6,37.5-7.6,47.8s35.9,3.9,44.5-12.5C115.5,92.6,113.9,74.6,102,67.1Z"/>
+</svg>
+    <form class="song-form" method="post">
+        <div id="find-track-content" class="form-content active">
+            <h1>Find your Next Track</h1>
+            <div class="input-container">
+                <label for="genre">Genre:</label>
+                <select class="input" type="text" id="genre" name="Genre" asp-for="Genre" required>
+                    <option value="">Select a genre</option>
+                    <option value="Pop">Pop</option>
+                    <option value="Rock">Rock</option>
+                    <option value="Hip-Hop">Rap</option>
+                    <option value="Jazz">Jazz</option>
+                    <option value="Classical">Classical</option>
+                    <option value="Country">Country</option>
+                    <option value="Reggae">Reggae</option>
+                    <option value="Reggae">Surprise Me</option>
+
+                </select>        
+            </div>
+            <div>
+                <label for="mood">Mood:</label>
+                <input class="input" type="text" id="mood" name="Mood" asp-for="Mood" placeholder="eg. Uk, Sad, Chill" required />
+            </div>
+            <div class="center-button">
+            <button type="submit" asp-page-handler="FindTrack" id="search-button">Search</button>
+            </div>
+        </div>
+    </form>
+</section>
+ @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger  error-message-half">@TempData["ErrorMessage"]</div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success  error-message-half">@TempData["SuccessMessage"]</div>
+    }
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+@if (Model.IsSongPlaying)
+{
+    <div class="iframe-container">
+       
+    <div class="song-buttons">
+    <h3 id="song-details">@Model.SongName - @Model.Artist</h3>
+    <button id="new-playlist" type="button" data-bs-toggle="modal" data-bs-target="#AddToPlaylistModal">+</button>
+    <form method="post" asp-page-handler="StopSong">
+        <button class="btn" style="font-size: xx-large;">❌</button>
+    </form>
+    </div>
+    <iframe id="iframe" width="560" height="315" src="@Model.YouTubeLink" frameborder="0" allowfullscreen></iframe>
+    <div id="like-dislike-container"
+        data-like-url="@Url.Page("Index", "LikeSong")"
+        data-dislike-url="@Url.Page("Index", "DislikeSong")"
+        data-song-name="@Model.SongName">
+    </div>
+
+    <div class="buttons-container">
+        <form method="post" asp-page-handler="LastSong">
+        <button class="last-next-buttons@(Model.IsFirstSong ? " disabled-btn" : "")" @(Model.IsFirstSong ? "disabled" : "")>Last Song</button>
+        </form>   
+        <button id="like-button" class="btn btn-success me-2">
+            👍
+        </button>
+        <span id="like-count" class="badge bg-secondary me-2">@Model.LikeCount</span>
+        <button id="dislike-button" class="btn btn-danger">
+            👎
+        </button>
+        <form method="post" asp-page-handler="NextSong">
+        <button class="last-next-buttons@(Model.IsLastSong ? " disabled-btn" : "")" @(Model.IsLastSong ? "disabled" : "")>Next Song</button>
+        </form>
+    </div>
+</div>
+}
+
+
+<div class="modal fade" id="AddToPlaylistModal" tabindex="-1" aria-labelledby="AddToPlaylistModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="AddToPlaylistModalLabel">Add to Playlist:</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="post" asp-page-handler="AddSongToPlaylist">
+                @if (Model.isLoggedIn == false)
+                {
+                    <p class="error-message">You don't have any playlists yet. Please <a asp-page="/Login" class="btn btn-primary">Log in</a> to create one.</p>
+                }
+                else
+                {
+                    <div class="playlists-container-horizontal">
+                        @foreach (var playlist in Model.Playlists)
+                        {
+                            <div class="playlist-card-horizontal">
+                                <button type="submit" name="playlistId" value="@playlist.Id" class="playlist-button-horizontal">
+                                    <img src="@Url.Content(playlist.PictureUrl)" alt="Playlist Image" class="playlist-image-horizontal" />
+                                    <h3 class="playlist-name-horizontal">@playlist.Name</h3>
+                                </button>
+                            </div>
+                        }
+                    </div>
+                }
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
