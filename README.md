@@ -6,17 +6,6 @@ Mood2Music is a layered **ASP.NET Core** web application that helps users discov
 
 ---
 
-## Why this project (internship context)
-
-This project demonstrates:
-
--  Clean architecture (services + repositories, separation of concerns)
--  Dependency Injection, session state, and configuration management
--  Database persistence with EF Core + SQL Server
--  Testable business logic with unit tests
-
----
-
 ## Features
 
 -  Mood-based song discovery
